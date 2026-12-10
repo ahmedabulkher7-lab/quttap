@@ -19,6 +19,130 @@ export type Database = {
           CompositeTypes: {
             [_ in never]: never
           }
+        },"quran": {
+          Tables: {
+            "ayahs": {
+                  Row: {
+                    "ayah": number,"hizb": number,"juz": number,"page": number,"rub": number,"surah": number,"text_uthmani": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "ayah": number,"hizb": number,"juz": number,"page": number,"rub": number,"surah": number,"text_uthmani": string
+                  }
+                  Update: {
+                    "ayah"?: number,"hizb"?: number,"juz"?: number,"page"?: number,"rub"?: number,"surah"?: number,"text_uthmani"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "ayahs_surah_fkey"
+      columns: ["surah"]
+isOneToOne: false
+      referencedRelation: "surahs"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"mushaf_pages": {
+                  Row: {
+                    "lines": NonNullable<Json>,"page": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "lines": NonNullable<Json>,"page": number
+                  }
+                  Update: {
+                    "lines"?: NonNullable<Json>,"page"?: number
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"reciters": {
+                  Row: {
+                    "audio_base_url": string,"enabled": boolean,"has_segments": boolean,"id": string,"license": string,"license_status": string,"name_ar": string,"source": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "audio_base_url": string,"enabled"?: boolean,"has_segments"?: boolean,"id": string,"license": string,"license_status"?: string,"name_ar": string,"source": string
+                  }
+                  Update: {
+                    "audio_base_url"?: string,"enabled"?: boolean,"has_segments"?: boolean,"id"?: string,"license"?: string,"license_status"?: string,"name_ar"?: string,"source"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"surahs": {
+                  Row: {
+                    "ayah_count": number,"id": number,"name_ar": string,"revelation": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "ayah_count": number,"id": number,"name_ar": string,"revelation": string
+                  }
+                  Update: {
+                    "ayah_count"?: number,"id"?: number,"name_ar"?: string,"revelation"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"word_segments": {
+                  Row: {
+                    "ayah": number,"end_ms": number,"position": number,"reciter_id": string,"start_ms": number,"surah": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "ayah": number,"end_ms": number,"position": number,"reciter_id": string,"start_ms": number,"surah": number
+                  }
+                  Update: {
+                    "ayah"?: number,"end_ms"?: number,"position"?: number,"reciter_id"?: string,"start_ms"?: number,"surah"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "word_segments_reciter_id_fkey"
+      columns: ["reciter_id"]
+isOneToOne: false
+      referencedRelation: "reciters"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "word_segments_surah_ayah_position_fkey"
+      columns: ["surah","ayah","position"]
+isOneToOne: false
+      referencedRelation: "words"
+      referencedColumns: ["surah","ayah","position"]
+    }
+                  ]
+                },"words": {
+                  Row: {
+                    "ayah": number,"line": number,"page": number,"position": number,"surah": number,"text_uthmani": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "ayah": number,"line": number,"page": number,"position": number,"surah": number,"text_uthmani": string
+                  }
+                  Update: {
+                    "ayah"?: number,"line"?: number,"page"?: number,"position"?: number,"surah"?: number,"text_uthmani"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "words_surah_ayah_fkey"
+      columns: ["surah","ayah"]
+isOneToOne: false
+      referencedRelation: "ayahs"
+      referencedColumns: ["surah","ayah"]
+    }
+                  ]
+                }
+          }
+          Views: {
+            [_ in never]: never
+          }
+          Functions: {
+            [_ in never]: never
+          }
+          Enums: {
+            [_ in never]: never
+          }
+          CompositeTypes: {
+            [_ in never]: never
+          }
         }
 }
 
@@ -129,6 +253,10 @@ export type CompositeTypes<
 
 export const Constants = {
   "public": {
+          Enums: {
+            
+          }
+        },"quran": {
           Enums: {
             
           }

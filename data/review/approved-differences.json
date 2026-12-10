@@ -1,0 +1,50 @@
+{
+  "reviewed_against": "مصحف المدينة المطبوع (رواية حفص). الطبعة لم تُحدد وقت المراجعة",
+  "entries": [
+    {
+      "ayah": "5:52",
+      "tanzil_sha256": "37542a848388f0f8af41a5f6dd9c23589a5b28545a03e663b45afbdfb00fec6b",
+      "qul_sha256": "6fd843866f89fdc86a3ae46dabcfe23b6ccfae6f07298666892b01f8a50954c3",
+      "decision": "tanzil_correct",
+      "reviewer": "Ahmed",
+      "reviewed_at": "2026-12-10",
+      "note": "كلمة واحدة في المطبوع؛ QUL فيه مسافة جوه الكلمة"
+    },
+    {
+      "ayah": "11:13",
+      "tanzil_sha256": "04c8e2a8b1bf6f6ee90b979e13b183f8df723f4431762ba08d92928c6f10fb52",
+      "qul_sha256": "da24f12cd0372a2347c184279e9f08ec02a4855c4f4d709d998e5c8a4f51ef42",
+      "decision": "tanzil_correct",
+      "reviewer": "Ahmed",
+      "reviewed_at": "2026-12-10",
+      "note": "المطبوع زي Tanzil"
+    },
+    {
+      "ayah": "37:130",
+      "tanzil_sha256": "2641509cb8b19e5b4e9971926196c51bdb7ec56e0476374816a3350dfdba3743",
+      "qul_sha256": "2641509cb8b19e5b4e9971926196c51bdb7ec56e0476374816a3350dfdba3743",
+      "decision": "tanzil_correct",
+      "reviewer": "Ahmed",
+      "reviewed_at": "2026-12-10",
+      "note": "كلمتين في المطبوع زي Tanzil؛ مربوطين بموضع QUL رقم 3 عشان التوقيت",
+      "word_map": [
+        {
+          "qul_position": 3,
+          "tanzil_words": [
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "ayah": "80:25",
+      "tanzil_sha256": "eaeb5099758962bae1c04d49190e2e8aa9855371a98b2cfb3adea6fb823394b2",
+      "qul_sha256": "dbf756d4b55740d774dbec3e03a58c06e6549a832a5ebd0dccae71d7ff215960",
+      "decision": "tanzil_correct",
+      "reviewer": "Ahmed",
+      "reviewed_at": "2026-12-10",
+      "note": "المطبوع زي Tanzil (ألف بهمزة)"
+    }
+  ]
+}

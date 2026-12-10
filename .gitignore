@@ -46,3 +46,9 @@ next-env.d.ts
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# بيانات المصادر الخام: الريبو public ورخص QUL لسه مش متأكدة، فمتترفعش.
+# بنرفع بس data/raw/SOURCES.md (المصدر والـ checksum لكل ملف).
+/data/raw/*
+!/data/raw/SOURCES.md
+/data/reports/

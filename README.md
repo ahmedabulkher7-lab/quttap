@@ -28,4 +28,12 @@ npm run dev                      # http://localhost:3000
 | `npm run test:e2e` | Playwright (أول مرة: `npx playwright install chromium`) |
 | `npm run db:start` / `db:stop` | تشغيل وإيقاف Supabase المحلي |
 | `npm run db:reset` | إعادة بناء قاعدة البيانات من `supabase/migrations` |
-| `npm run db:types` | توليد `lib/supabase/database.types.ts` من القاعدة المحلية |
+| `npm run db:types` | توليد `lib/supabase/database.types.ts` من القاعدة المحلية (schemas: public وquran) |
+| `npm run quran:import` | التحقق من بيانات Tanzil وQUL واستيرادها (`-- --dry-run` للتحقق بس). الملفات المطلوبة في [`data/raw/SOURCES.md`](data/raw/SOURCES.md) |
+| `npm run quran:audio -- --pages 1,2,604` | تنزيل ملفات آيات الصفحات بصوت قارئ التطوير ورفعها على Supabase المحلي |
+
+## تجهيز بيانات القرآن محليًا
+
+1. نزّل ملفات المصادر في `data/raw/` زي ما هو مكتوب في [`data/raw/SOURCES.md`](data/raw/SOURCES.md) (الملفات دي مش في git).
+2. `npm run db:reset` وبعده `npm run quran:import`. لو فيه أي اختلاف، السكربت بيقف ويكتب تقرير في `data/reports/`.
+3. `npm run quran:audio -- --pages 1,2,604`، وبعدها افتح `/mushaf/1`.

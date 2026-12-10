@@ -42,8 +42,8 @@
 |---|---|
 | `surahs` | `id` (1–114)، `name_ar`، `ayah_count`، `revelation` |
 | `ayahs` | `surah`، `ayah`، `text_uthmani` (من Tanzil)، `page`، `juz`، `hizb`، `rub` |
-| `words` | `surah`، `ayah`، `position`، `text_uthmani` (من QUL)، `page`، `line` |
-| `reciters` | `id`، `name_ar`، `audio_base_url`، `source`، `license`، `has_segments`، `enabled` |
+| `words` | `surah`، `ayah`، `position`، `text_uthmani` (من Tanzil، متقسم على ترقيم QUL)، `page`، `line` |
+| `reciters` | `id`، `name_ar`، `audio_base_url`، `source`، `license`، `license_status` (`confirmed`/`unconfirmed`)، `has_segments`، `enabled` |
 | `word_segments` | `reciter_id`، `surah`، `ayah`، `position`، `start_ms`، `end_ms` |
 | `mushaf_pages` | `page` (1–604)، و`lines` (أول وآخر كلمة في كل سطر) |
 

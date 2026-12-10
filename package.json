@@ -14,7 +14,9 @@
     "db:start": "supabase start",
     "db:stop": "supabase stop",
     "db:reset": "supabase db reset",
-    "db:types": "supabase gen types typescript --local --schema public > lib/supabase/database.types.ts"
+    "db:types": "supabase gen types typescript --schema public,quran > lib/supabase/database.types.ts",
+    "quran:import": "tsx scripts/import-quran.ts",
+    "quran:audio": "tsx --env-file=.env.local scripts/upload-reciter-audio.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
@@ -28,13 +30,16 @@
     "@playwright/test": "^1.65.2",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^24.19.5",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^6.3.1",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
+    "pg": "^8.23.1",
     "supabase": "^3.6.0",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
     "typescript": "^5",
     "vitest": "^5.1.2"
   },
