@@ -23,6 +23,7 @@ export async function acceptInvite(_prev: FormState, form: FormData): Promise<Fo
     p_parent_consent: form.get("consent") === "on",
   });
   if (error) {
+    if (/fetch failed|network|connect/i.test(error.message)) return { error: "تعذّر الاتصال بالخادم. حاول بعد قليل." };
     const key = Object.keys(REDEEM_ERRORS).find((k) => error.message.includes(k));
     return { error: key ? REDEEM_ERRORS[key] : "تعذّر قبول الدعوة. حاول مرة أخرى." };
   }

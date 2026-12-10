@@ -4,7 +4,21 @@ import { redirect } from "next/navigation";
 import { safeNextPath } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 
-export type FormState = { error?: string; notice?: string } | null;
+export type FormState = {
+  error?: string;
+  notice?: string;
+  /** القيم اللي اتكتبت (من غير كلمة السر) عشان متتمسحش لما يطلع خطأ */
+  values?: Record<string, string>;
+} | null;
+
+/** خطأ مع إرجاع اللي المستخدم كتبه، ما عدا كلمة السر. */
+function fail(error: string, form: FormData): FormState {
+  const values: Record<string, string> = {};
+  for (const [k, v] of form.entries()) {
+    if (typeof v === "string" && k !== "password" && !k.startsWith("$")) values[k] = v;
+  }
+  return { error, values };
+}
 
 const field = (form: FormData, name: string) => {
   const v = form.get(name);
@@ -19,6 +33,8 @@ function arabicAuthError(message: string): string {
     return "كلمة المرور يجب أن تكون 8 أحرف على الأقل.";
   if (/database error saving new user/i.test(message)) return "تعذّر إنشاء الحساب. تأكد أن الدعوة صالحة.";
   if (/rate limit|too many/i.test(message)) return "محاولات كثيرة. انتظر قليلًا ثم حاول مرة أخرى.";
+  if (/fetch failed|network|econnrefused|failed to fetch|connect/i.test(message))
+    return "تعذّر الاتصال بالخادم. تأكد من اتصالك وحاول بعد قليل.";
   if (/invalid.*email|email.*invalid/i.test(message)) return "البريد الإلكتروني غير صالح.";
   return "حدث خطأ. حاول مرة أخرى.";
 }
@@ -26,22 +42,22 @@ function arabicAuthError(message: string): string {
 export async function signInWithPassword(_prev: FormState, form: FormData): Promise<FormState> {
   const email = field(form, "email");
   const password = form.get("password");
-  if (!email || typeof password !== "string" || !password) return { error: "اكتب البريد الإلكتروني وكلمة المرور." };
+  if (!email || typeof password !== "string" || !password) return fail("اكتب البريد الإلكتروني وكلمة المرور.", form);
 
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword({ email, password });
-  if (error) return { error: arabicAuthError(error.message) };
+  if (error) return fail(arabicAuthError(error.message), form);
   redirect(safeNextPath(form.get("next")) ?? "/auth/continue");
 }
 
 export async function sendMagicLink(_prev: FormState, form: FormData): Promise<FormState> {
   const email = field(form, "email");
-  if (!email) return { error: "اكتب البريد الإلكتروني." };
+  if (!email) return fail("اكتب البريد الإلكتروني.", form);
 
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
   // منقولش إذا كان البريد مسجّل ولا لأ
-  if (error && /rate limit|too many/i.test(error.message)) return { error: arabicAuthError(error.message) };
+  if (error && /rate limit|too many/i.test(error.message)) return fail(arabicAuthError(error.message), form);
   return { notice: "إذا كان هذا البريد مسجّلًا، ستصلك رسالة فيها رابط الدخول." };
 }
 
@@ -50,9 +66,9 @@ export async function signUpTeacher(_prev: FormState, form: FormData): Promise<F
   const fullName = field(form, "full_name");
   const email = field(form, "email");
   const password = form.get("password");
-  if (fullName.length < 2) return { error: "اكتب اسمك الكامل." };
-  if (!email || typeof password !== "string") return { error: "اكتب البريد الإلكتروني وكلمة المرور." };
-  if (password.length < 8) return { error: "كلمة المرور يجب أن تكون 8 أحرف على الأقل." };
+  if (fullName.length < 2) return fail("اكتب اسمك الكامل.", form);
+  if (!email || typeof password !== "string") return fail("اكتب البريد الإلكتروني وكلمة المرور.", form);
+  if (password.length < 8) return fail("كلمة المرور يجب أن تكون 8 أحرف على الأقل.", form);
 
   const supabase = await createClient();
   const { error } = await supabase.auth.signUp({
@@ -60,7 +76,7 @@ export async function signUpTeacher(_prev: FormState, form: FormData): Promise<F
     password,
     options: { data: { full_name: fullName, signup_as: "teacher" } },
   });
-  if (error) return { error: arabicAuthError(error.message) };
+  if (error) return fail(arabicAuthError(error.message), form);
   return { notice: `أرسلنا رسالة تأكيد إلى ${email}. افتحها لتفعيل حسابك.` };
 }
 
@@ -70,10 +86,10 @@ export async function signUpWithInvite(_prev: FormState, form: FormData): Promis
   const fullName = field(form, "full_name");
   const email = field(form, "email");
   const password = form.get("password");
-  if (!code) return { error: "الدعوة غير صالحة." };
-  if (fullName.length < 2) return { error: "اكتب الاسم الكامل." };
-  if (!email || typeof password !== "string") return { error: "اكتب البريد الإلكتروني وكلمة المرور." };
-  if (password.length < 8) return { error: "كلمة المرور يجب أن تكون 8 أحرف على الأقل." };
+  if (!code) return fail("الدعوة غير صالحة.", form);
+  if (fullName.length < 2) return fail("اكتب الاسم الكامل.", form);
+  if (!email || typeof password !== "string") return fail("اكتب البريد الإلكتروني وكلمة المرور.", form);
+  if (password.length < 8) return fail("كلمة المرور يجب أن تكون 8 أحرف على الأقل.", form);
 
   const supabase = await createClient();
   const { error } = await supabase.auth.signUp({
@@ -81,7 +97,7 @@ export async function signUpWithInvite(_prev: FormState, form: FormData): Promis
     password,
     options: { data: { full_name: fullName, invite_code: code } },
   });
-  if (error) return { error: arabicAuthError(error.message) };
+  if (error) return fail(arabicAuthError(error.message), form);
   return { notice: `أرسلنا رسالة تأكيد إلى ${email}. افتحها، وبعدها أكمل قبول الدعوة.` };
 }
 
