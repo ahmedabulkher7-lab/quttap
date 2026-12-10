@@ -13,6 +13,7 @@
   --color-muted: var(--muted);
   --color-primary: var(--primary);
   --font-sans: var(--font-ui), system-ui, sans-serif;
+  --font-quran: var(--font-quran-face), serif;
 }
 
 @media (prefers-color-scheme: dark) {

@@ -62,4 +62,19 @@ test("the sources page credits Tanzil with a link to tanzil.net", async ({ page 
   await page.goto("/sources");
   await expect(page.getByRole("link", { name: "tanzil.net" })).toHaveAttribute("href", "https://tanzil.net");
   await expect(page.getByText("Creative Commons Attribution 3.0")).toBeVisible();
+  await expect(page.getByRole("link", { name: "SIL Open Font License 1.1" })).toHaveAttribute(
+    "href",
+    "/fonts/amiri-quran/OFL.txt",
+  );
+  const license = await page.request.get("/fonts/amiri-quran/OFL.txt");
+  expect(license.ok()).toBe(true);
+});
+
+test("Quran words use the licensed mushaf font, and the font actually loads", async ({ page }) => {
+  await page.goto("/mushaf/1");
+  const word = page.locator('[data-word="1:1:1"]');
+  expect(await word.evaluate((el) => getComputedStyle(el).fontFamily)).toMatch(/quran/i);
+  await expect
+    .poll(() => page.evaluate(async () => { await document.fonts.ready; return [...document.fonts].some((f) => f.status === "loaded" && /quran/i.test(f.family)); }))
+    .toBe(true);
 });

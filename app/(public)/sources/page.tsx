@@ -41,6 +41,21 @@ export default function SourcesPage() {
       </section>
 
       <section className="space-y-2">
+        <h2 className="text-xl font-bold">خط المصحف</h2>
+        <p>
+          النص القرآني معروض بخط{" "}
+          <a href="https://github.com/aliftype/amiri" className="text-primary underline underline-offset-4">
+            Amiri Quran
+          </a>{" "}
+          (الإصدار 1.003) من مشروع أميري، برخصة{" "}
+          <a href="/fonts/amiri-quran/OFL.txt" className="text-primary underline underline-offset-4">
+            SIL Open Font License 1.1
+          </a>
+          .
+        </p>
+      </section>
+
+      <section className="space-y-2">
         <h2 className="text-xl font-bold">أصوات القراء</h2>
         <Suspense fallback={<p className="text-muted">جارٍ التحميل…</p>}>
           <ReciterList />

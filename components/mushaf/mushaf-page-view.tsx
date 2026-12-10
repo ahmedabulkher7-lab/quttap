@@ -13,7 +13,7 @@ function Line({ line }: { line: MushafLine }) {
   }
   if (line.type === "basmallah") {
     return (
-      <div data-line={line.line} className="text-center">
+      <div data-line={line.line} className="font-quran text-center">
         {line.text}
       </div>
     );
@@ -21,7 +21,7 @@ function Line({ line }: { line: MushafLine }) {
   return (
     <div
       data-line={line.line}
-      className={`flex flex-wrap items-baseline gap-x-1.5 ${line.centered ? "justify-center" : "justify-between"}`}
+      className={`font-quran flex flex-wrap items-baseline gap-x-1.5 ${line.centered ? "justify-center" : "justify-between"}`}
     >
       {line.words.map((w) => (
         <span key={w.key} className="inline-flex items-baseline gap-1.5">
