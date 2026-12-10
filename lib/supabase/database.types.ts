@@ -5,16 +5,144 @@ export type Database = {
   
   "public": {
           Tables: {
-            [_ in never]: never
+            "invites": {
+                  Row: {
+                    "code": string,"created_at": string,"expires_at": string,"id": string,"kind": Database["public"]['Enums']["invite_kind"],"revoked_at": string | null,"student_id": string | null,"student_is_minor": boolean,"teacher_id": string,"used_at": string | null,"used_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "code"?: string,"created_at"?: string,"expires_at"?: string,"id"?: string,"kind": Database["public"]['Enums']["invite_kind"],"revoked_at"?: string | null,"student_id"?: string | null,"student_is_minor"?: boolean,"teacher_id"?: string,"used_at"?: string | null,"used_by"?: string | null
+                  }
+                  Update: {
+                    "code"?: string,"created_at"?: string,"expires_at"?: string,"id"?: string,"kind"?: Database["public"]['Enums']["invite_kind"],"revoked_at"?: string | null,"student_id"?: string | null,"student_is_minor"?: boolean,"teacher_id"?: string,"used_at"?: string | null,"used_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "invites_student_id_fkey"
+      columns: ["student_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "invites_teacher_id_fkey"
+      columns: ["teacher_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "invites_used_by_fkey"
+      columns: ["used_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"parent_links": {
+                  Row: {
+                    "consent_at": string,"parent_id": string,"student_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "consent_at": string,"parent_id": string,"student_id": string
+                  }
+                  Update: {
+                    "consent_at"?: string,"parent_id"?: string,"student_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "parent_links_parent_id_fkey"
+      columns: ["parent_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "parent_links_student_id_fkey"
+      columns: ["student_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"profiles": {
+                  Row: {
+                    "created_at": string,"full_name": string,"id": string,"is_minor": boolean,"preferred_reciter_id": string | null,"role": Database["public"]['Enums']["user_role"]
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"full_name": string,"id": string,"is_minor"?: boolean,"preferred_reciter_id"?: string | null,"role": Database["public"]['Enums']["user_role"]
+                  }
+                  Update: {
+                    "created_at"?: string,"full_name"?: string,"id"?: string,"is_minor"?: boolean,"preferred_reciter_id"?: string | null,"role"?: Database["public"]['Enums']["user_role"]
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"teacher_accounts": {
+                  Row: {
+                    "active_until": string,"plan": string,"status": Database["public"]['Enums']["teacher_status"],"teacher_id": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "active_until": string,"plan"?: string,"status"?: Database["public"]['Enums']["teacher_status"],"teacher_id": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "active_until"?: string,"plan"?: string,"status"?: Database["public"]['Enums']["teacher_status"],"teacher_id"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "teacher_accounts_teacher_id_fkey"
+      columns: ["teacher_id"]
+isOneToOne: true
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"teacher_students": {
+                  Row: {
+                    "joined_at": string,"removed_at": string | null,"status": Database["public"]['Enums']["link_status"],"student_id": string,"teacher_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "joined_at"?: string,"removed_at"?: string | null,"status"?: Database["public"]['Enums']["link_status"],"student_id": string,"teacher_id": string
+                  }
+                  Update: {
+                    "joined_at"?: string,"removed_at"?: string | null,"status"?: Database["public"]['Enums']["link_status"],"student_id"?: string,"teacher_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "teacher_students_student_id_fkey"
+      columns: ["student_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "teacher_students_teacher_id_fkey"
+      columns: ["teacher_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                }
           }
           Views: {
             [_ in never]: never
           }
           Functions: {
-            [_ in never]: never
+            "invite_preview":
+{ Args: { "p_code": string }; Returns: {
+              "kind": Database["public"]['Enums']["invite_kind"],"student_name": string,"teacher_name": string,"valid": boolean
+            }[]
+                           },
+"redeem_invite":
+{ Args: { "p_code": string,"p_parent_consent"?: boolean }; Returns: Json
+                           },
+"teacher_is_active":
+{ Args: { "teacher"?: string }; Returns: boolean
+                           }
           }
           Enums: {
-            [_ in never]: never
+            "invite_kind": "student"|"parent","link_status": "active"|"removed","teacher_status": "trial"|"active"|"expired","user_role": "teacher"|"student"|"parent"|"admin"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -254,7 +382,7 @@ export type CompositeTypes<
 export const Constants = {
   "public": {
           Enums: {
-            
+            "invite_kind": ["student", "parent"],"link_status": ["active", "removed"],"teacher_status": ["trial", "active", "expired"],"user_role": ["teacher", "student", "parent", "admin"]
           }
         },"quran": {
           Enums: {

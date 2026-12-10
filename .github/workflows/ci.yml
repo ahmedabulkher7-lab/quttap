@@ -12,9 +12,9 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     env:
-      # قيم وهمية للبناء فقط؛ مفيش اتصال بـ Supabase في الـ CI دلوقتي.
+      # قيم وهمية للبناء؛ الاختبارات بتاخد مفاتيح Supabase المحلي من خطوة التشغيل.
       NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
       NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ci-placeholder
       NEXT_TELEMETRY_DISABLED: "1"
@@ -27,5 +27,16 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
-      - run: npm test
+      # Supabase محلي عشان اختبارات RLS تشتغل هنا بدل ما تتخطّى.
+      # (بيانات القرآن مش في git، فاختبارات بيانات القرآن بتتخطّى في الـ CI.)
+      - name: Start local Supabase
+        run: npx supabase start -x studio,imgproxy,edge-runtime,logflare,vector,supavisor,realtime,mailpit
+      - name: Run tests against local Supabase
+        run: |
+          eval "$(npx supabase status -o env | grep -E '^(API_URL|PUBLISHABLE_KEY|SECRET_KEY|DB_URL)=')"
+          NEXT_PUBLIC_SUPABASE_URL="$API_URL" \
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY="$PUBLISHABLE_KEY" \
+          SUPABASE_SERVICE_ROLE_KEY="$SECRET_KEY" \
+          SUPABASE_DB_URL="$DB_URL" \
+          npm test
       - run: npm run build

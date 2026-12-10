@@ -12,8 +12,8 @@ test("home page is Arabic and right-to-left", async ({ page }) => {
   expect(direction).toBe("rtl");
 });
 
-test("role placeholder routes respond", async ({ page }) => {
-  for (const path of ["/teacher", "/student", "/parent", "/admin"]) {
+test("public pages respond", async ({ page }) => {
+  for (const path of ["/login", "/signup", "/sources", "/join/NOTACODE00"]) {
     const response = await page.goto(path);
     expect(response?.status(), path).toBe(200);
   }

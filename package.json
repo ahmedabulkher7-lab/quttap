@@ -16,7 +16,8 @@
     "db:reset": "supabase db reset",
     "db:types": "supabase gen types typescript --schema public,quran > lib/supabase/database.types.ts",
     "quran:import": "tsx scripts/import-quran.ts",
-    "quran:audio": "tsx --env-file=.env.local scripts/upload-reciter-audio.ts"
+    "quran:audio": "tsx --env-file=.env.local scripts/upload-reciter-audio.ts",
+    "admin:grant": "tsx --env-file-if-exists=.env.local scripts/grant-admin.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
